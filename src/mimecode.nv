@@ -247,13 +247,6 @@ fn code_name(code: Int) -> Str
         31 => "application/x-rar-compressed"
         _  => "application/octet-stream"
 
-// The ASCII lowercase of a byte; every other byte is itself.
-@tier(embedded)
-fn lower(b: Int) -> Int
-    if b >= 'A' and b <= 'Z'
-        return b + 32
-    b
-
 // Whether `text` begins with the essence `name`, compared ASCII
 // case-insensitively, with nothing after it but parameters.
 //
@@ -272,7 +265,7 @@ fn names(text: Str, name: Str) -> Bool
     if n - at < want
         return false
     for i in 0..want
-        if lower(str.byte_at_or(text, at + i, 0)) != str.byte_at_or(name, i, 0)
+        if ascii.lower(str.byte_at_or(text, at + i, 0)) != str.byte_at_or(name, i, 0)
             return false
     let next = str.byte_at_or(text, at + want, ';')
     next == ';' or next == ' ' or next == '\t'

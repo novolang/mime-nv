@@ -94,13 +94,6 @@ impl Error for MimeError
 fn at(s: Str, i: Int) -> Int
     str.byte_at_or(s, i, 0 - 1)
 
-// The ASCII lowercase of a byte.
-@tier(app)
-fn lower(b: Int) -> Int
-    if b >= 'A' and b <= 'Z'
-        return b + 32
-    b
-
 // The first offset at or after `i` that is not a space or a tab.
 @tier(app)
 fn skip_ows(s: Str, i: Int) -> Int
@@ -311,7 +304,7 @@ fn essence(input: Str, m: MimeType) -> Str []
 @tier(app)
 fn span_eq(input: Str, sp: MimeSpan, text: Str, from: Int) -> Bool
     for i in 0..sp.len
-        if lower(at(input, sp.start + i)) != lower(at(text, from + i))
+        if ascii.lower(at(input, sp.start + i)) != ascii.lower(at(text, from + i))
             return false
     true
 

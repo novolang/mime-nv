@@ -25,13 +25,6 @@
 use mimecode
 use mimetype
 
-// The ASCII lowercase of a byte.
-@tier(app)
-fn lower(b: Int) -> Int
-    if b >= 'A' and b <= 'Z'
-        return b + 32
-    b
-
 // Compare `ext` from offset `from`, lowercased, with a table key:
 // negative, zero or positive, bytewise.
 @tier(app)
@@ -41,7 +34,7 @@ fn compare(ext: Str, from: Int, key: Str) -> Int
     for i in 0..n
         if i >= k
             return 1
-        let a = lower(str.byte_at_or(ext, from + i, 0))
+        let a = ascii.lower(str.byte_at_or(ext, from + i, 0))
         let b = str.byte_at_or(key, i, 0)
         if a != b
             return a - b
